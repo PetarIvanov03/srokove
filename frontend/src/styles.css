@@ -1,0 +1,87 @@
+@font-face { font-family: 'Sofia Sans'; src: url('./fonts/sofia-sans-latin.woff2') format('woff2'); font-weight: 1 1000; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Sofia Sans'; src: url('./fonts/sofia-sans-cyrillic.woff2') format('woff2'); font-weight: 1 1000; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Sofia Sans Condensed'; src: url('./fonts/sofia-sans-condensed-latin.woff2') format('woff2'); font-weight: 1 1000; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Sofia Sans Condensed'; src: url('./fonts/sofia-sans-condensed-cyrillic.woff2') format('woff2'); font-weight: 1 1000; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+
+:root {
+  color-scheme: light dark;
+  --surface-0: #f2f5f4; --surface-1: #ffffff; --surface-2: #e8edec; --surface-3: #d9e1df;
+  --line: #d5dddb; --line-strong: #6c7b78;
+  --text: #13201e; --text-2: #41504d; --text-3: #56645f;
+  --accent: #0b5c57; --on-accent: #ffffff; --accent-text: #0b5c57; --accent-soft: #dcefec;
+  --negative: #b3261e; --negative-soft: #fce7e5; --warning: #835400; --warning-soft: #fbeecb;
+  --on-status: #ffffff;
+  --font: 'Sofia Sans', system-ui, sans-serif; --font-head: 'Sofia Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-0: #0f1413; --surface-1: #182020; --surface-2: #212b2a; --surface-3: #2d3937;
+    --line: #2c3736; --line-strong: #7b8b88;
+    --text: #edf3f1; --text-2: #bfcbc8; --text-3: #98a6a2;
+    --accent: #74d3c8; --on-accent: #06211e; --accent-text: #74d3c8; --accent-soft: #17332f;
+    --negative: #ff9a90; --negative-soft: #3b1916; --warning: #eab860; --warning-soft: #35290f;
+    --on-status: #16110a;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text); font: 400 17px/1.45 var(--font); -webkit-text-size-adjust: 100%; }
+h1, h2, p, ul, fieldset { margin: 0; padding: 0; border: 0; }
+ul { list-style: none; }
+h1 { font: 800 44px/1 var(--font-head); }
+h2 { font: 700 19px/1.3 var(--font); }
+main { max-width: 640px; margin: 0 auto; padding: 20px 16px 110px; display: grid; gap: 22px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.demo { padding: 10px 16px; background: var(--warning-soft); color: var(--warning); font-weight: 600; font-size: 15px; text-align: center; }
+button, .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 18px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-1); color: var(--text); font: 600 17px/1.2 var(--font); text-decoration: none; cursor: pointer; }
+button:active, .button:active { background: var(--surface-3); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.primary, .primary:active { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.danger { color: var(--negative); }
+.quiet { justify-self: center; border-color: transparent; background: transparent; color: var(--text-2); text-decoration: underline; text-underline-offset: 4px; }
+.wide { width: 100%; margin-top: 8px; }
+
+.next { display: grid; justify-items: start; gap: 4px; padding: 20px; border: 0; border-radius: 20px; background: var(--accent); color: var(--on-accent); font-weight: 500; text-align: start; }
+.next:active { background: var(--accent); }
+.next strong { font: 800 clamp(60px, 19vw, 92px)/.95 var(--font-head); letter-spacing: -.01em; }
+
+.segments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: var(--radius); background: var(--surface-2); }
+.segments button { min-height: 44px; padding: 4px; border-color: transparent; background: transparent; color: var(--text-2); }
+.segments [aria-pressed='true'] { background: var(--surface-1); color: var(--text); border-color: var(--line); }
+
+section { --status: var(--accent); --on: var(--on-accent); display: grid; gap: 10px; }
+section.past { --status: var(--negative); --on: var(--on-status); } section.soon { --status: var(--warning); --on: var(--on-status); }
+section.past h2 { color: var(--negative); }
+section ul { display: grid; gap: 8px; }
+.row { width: 100%; justify-content: flex-start; gap: 14px; padding: 10px 12px; border-color: var(--line); border-radius: var(--radius); font-weight: 400; text-align: start; }
+.leaf { flex: none; width: 54px; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; background: var(--surface-1); text-align: center; }
+.leaf span { display: block; padding: 2px 0; background: var(--status); color: var(--on); font-size: 14px; font-weight: 700; }
+.leaf b { display: block; font: 800 28px/34px var(--font-head); }
+.text { display: grid; gap: 2px; min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.text b { font-size: 18px; } .text span { color: var(--text-2); font-size: 16px; }
+.past .text span { color: var(--negative); font-weight: 600; }
+.badge { flex: none; padding: 4px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-text); font-size: 14px; font-weight: 600; }
+.nothing { display: grid; justify-items: start; gap: 14px; }
+
+.message { position: fixed; inset: auto 12px max(12px, env(safe-area-inset-bottom)); z-index: 1; display: flex; align-items: center; gap: 8px; max-width: 616px; margin: 0 auto; padding: 6px 6px 6px 16px; border-radius: var(--radius); background: var(--text); color: var(--surface-0); }
+.message span { flex: 1; } .message button { min-height: 44px; border-color: transparent; background: transparent; color: inherit; } .message button:not([aria-label]) { text-decoration: underline; text-underline-offset: 4px; }
+
+dialog { width: 100%; max-width: 520px; max-height: 92dvh; margin: auto auto 0; padding: 0; border: 0; border-radius: 22px 22px 0 0; background: var(--surface-1); color: var(--text); overflow: auto; overscroll-behavior: contain; }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+@media (min-width: 640px) { dialog { margin: auto; border-radius: 22px; } }
+.sheet { display: grid; gap: 14px; padding: 16px 16px 28px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .top h2 { font: 800 28px/1.1 var(--font-head); overflow-wrap: anywhere; }
+.close { width: 48px; padding: 0; border-color: transparent; background: transparent; }
+.when strong { display: block; font: 800 34px/1.1 var(--font-head); } .when.past strong { color: var(--negative); } .when.soon strong { color: var(--warning); }
+.hint { color: var(--text-2); font-size: 16px; }
+.actions { display: grid; gap: 10px; margin-top: 6px; }
+form { display: grid; gap: 6px; }
+form > label, legend { margin-top: 12px; padding: 0; font-weight: 700; }
+input:not([type='radio']), select, textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-1); color: var(--text); font: 400 17px/1.4 var(--font); }
+[aria-invalid='true'] { border: 2px solid var(--negative) !important; }
+.error { color: var(--negative); font-weight: 600; }
+.chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.chips label { position: relative; display: flex; align-items: center; min-height: 48px; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 12px; line-height: 1.2; font-weight: 600; cursor: pointer; }
+.chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chips label:has(:checked) { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.chips label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
