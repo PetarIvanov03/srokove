@@ -1,0 +1,8 @@
+# .gitattributes - the same line endings on Windows, Mac and Linux
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.webp binary
+*.woff2 binary
+package-lock.json linguist-generated=true

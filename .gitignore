@@ -1,0 +1,11 @@
+.env*
+!.env.example
+*.csv
+*.xlsx
+node_modules/
+.DS_Store
+.claude/*
+!.claude/settings.json
+!.claude/skills/
+dist/
+*.tsbuildinfo
